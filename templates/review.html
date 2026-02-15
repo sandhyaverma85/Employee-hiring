@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Review Application</title>
+
+<style>
+body{
+    font-family: Arial;
+    background: linear-gradient(135deg,#6dd5ed,#2193b0);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    width:350px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    background:#2193b0;
+    color:white;
+    font-size:16px;
+    border-radius:8px;
+    cursor:pointer;
+    margin-top:15px;
+}
+
+button:hover{ background:#176d8c; }
+
+#successPage{ display:none; }
+
+p{ text-align:left; }
+</style>
+</head>
+
+<body>
+
+<!-- REVIEW PAGE -->
+<div class="container" id="reviewPage">
+<h2>Review Application</h2>
+
+<p><b>Name:</b> {{ data.name }}</p>
+<p><b>Email:</b> {{ data.email }}</p>
+<p><b>Phone:</b> {{ data.phone }}</p>
+<p><b>Role:</b> {{ data.role }}</p>
+<p><b>Experience:</b> {{ data.experience }}</p>
+<p><b>Resume:</b> {{ data.resume }}</p>
+
+<button onclick="showSuccess()">Confirm & Submit</button>
+</div>
+
+<!-- SUCCESS PAGE -->
+<div class="container" id="successPage">
+<h1>✅ Application Submitted!</h1>
+<p>Thank you for applying.</p>
+<p>We will contact you soon.</p>
+
+<button onclick="goBack()">Go Back</button>
+</div>
+
+<script>
+function showSuccess(){
+    document.getElementById("reviewPage").style.display="none";
+    document.getElementById("successPage").style.display="block";
+}
+
+function goBack(){
+    document.getElementById("successPage").style.display="none";
+    document.getElementById("reviewPage").style.display="block";
+}
+</script>
+
+</body>
+</html>

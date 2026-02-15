@@ -1,0 +1,9 @@
+CREATE TABLE applications (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT,
+    email TEXT,
+    phone TEXT,
+    role TEXT,
+    experience INTEGER,
+    resume TEXT
+);
